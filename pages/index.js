@@ -1,9 +1,11 @@
 import { gql } from "@apollo/client";
 import client from "../client";
+import { cleanAndTransformBlocks } from 'utils/cleanAndTransformBlocks';
+import { BlockRenderer } from "../components/BlockRenderer";
 
 export default function Home(props) {
   console.log("PROPS: ", props);
-  return <div>Next JS &amp; WordPress course.</div>;
+  return <div><BlockRenderer blocks={props.blocks} /></div>;
 }
 
 export const getStaticProps = async () => {
@@ -21,8 +23,7 @@ export const getStaticProps = async () => {
   });
   return {
     props: {
-      blocks: data.nodeByUri.blocks,
-      myexampleprop: "test",
+      blocks: cleanAndTransformBlocks(data.nodeByUri.blocks),
     },
   };
 };
