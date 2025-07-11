@@ -2,7 +2,14 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: [],
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: process.env.WP_IMAGES_URL || 'localhost',
+        port: '10013',
+        pathname: '/wp-content/uploads/**',
+      },
+    ],
   },
 };
 
